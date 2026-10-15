@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import Projects from "../components/Projects";
+import { getRepos, getProfile, USER } from "../lib/github";
+
+const [repos, profile] = await Promise.all([getRepos(10), getProfile()]);
+
+const stack = [
+  { t: "Backend & Data", i: ["Python", "FastAPI", "Flask", "Node.js", "Java", "Airflow", "Spark", "Kafka"] },
+  { t: "Frontend", i: ["TypeScript", "React", "Astro", "Next.js", "Tailwind"] },
+  { t: "Datos", i: ["PostgreSQL", "MongoDB", "Redis", "SQLite"] },
+  { t: "Infra & Seguridad", i: ["Linux", "Docker", "PM2", "Wazuh", "Machine Learning"] },
+];
+const links = [
+  { l: "GitHub", h: `https://github.com/${USER}`, v: `@${USER}` },
+  { l: "Web", h: "https://zer0dev.es", v: "zer0dev.es" },
+  { l: "X", h: "https://twitter.com/zer0_9999", v: "@Zer0_9999" },
+  { l: "Discord", h: "https://discord.com/users/817515739711406140", v: "zer0dev" },
+  { l: "Email", h: "mailto:zeropersonalmail@gmail.com", v: "zeropersonalmail@gmail.com" },
+];
+---
+
+<Base title="Zer0 — Portfolio" bodyClass="portfolio">
+  <nav class="nav">
+    <a href="/" class="logo mono" data-go>Zer0<span>.exe</span></a>
+    <div>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#stack">Stack</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <p class="mono kicker hero-in" style="--d:0">// hola, soy</p>
+      <h2 class="mega" aria-label="Zer0">
+        {["Z", "E", "R", "0"].map((c, i) => <span class="hero-in" style={`--d:${i + 1}`}>{c}</span>)}
+      </h2>
+      <p class="lead hero-in" style="--d:5">
+        Desarrollador de software del <b>País Vasco</b>. Construyo <b>IA</b>, herramientas de
+        <b> ciberseguridad</b>, bots y CLIs.
+      </p>
+      <div class="hero-cta hero-in" style="--d:6">
+        <a class="btn glow" href="#proyectos">Ver proyectos <i>↓</i></a>
+        <a class="btn ghost" href={`https://github.com/${USER}`} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <div class="stats hero-in" style="--d:7">
+        <div><b data-count={profile.public_repos}>0</b><span>repos públicos</span></div>
+        <div><b data-count={profile.followers}>0</b><span>seguidores</span></div>
+        <div><b data-count={new Date().getFullYear() - 2020}>0</b><span>años en GitHub</span></div>
+      </div>
+      <div class="scroll mono hero-in" style="--d:8">scroll</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track mono">
+        {[0, 1].map(() => stack.flatMap((g) => g.i).map((x) => <span>{x}<b>✦</b></span>))}
+      </div>
+    </div>
+
+    <section id="sobre" class="sec">
+      <h2 class="sec-title reveal"><span class="mono">01</span> Sobre mí</h2>
+      <div class="about">
+        <p class="reveal">
+          Me dicen <b>Zer0</b>. Estudio y construyo en torno a la <b>inteligencia artificial</b> y el
+          <b> big data</b>, con un ojo siempre puesto en la <b>ciberseguridad</b>. Me gustan las
+          arquitecturas escalables, los pipelines de datos y las herramientas que ahorran tiempo de verdad.
+        </p>
+        <pre class="code reveal mono"><code><span class="k">class</span> <span class="f">Zer0Dev</span>:
+    location = <span class="s">"País Vasco"</span>
+    company  = <span class="s">"Zer0Dev Studios"</span>
+    focus    = [<span class="s">"IA"</span>, <span class="s">"Ciberseguridad"</span>, <span class="s">"Big Data"</span>]
+    learning = <span class="s">"algo nuevo cada día"</span></code></pre>
+      </div>
+    </section>
+
+    <section id="stack" class="sec">
+      <h2 class="sec-title reveal"><span class="mono">02</span> Stack</h2>
+      <div class="stack">
+        {stack.map((g, i) => (
+          <div class="stack-box reveal" style={`transition-delay:${i * 80}ms`}>
+            <h3 class="mono">{g.t}</h3>
+            <div class="chips">{g.i.map((x) => <span>{x}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="proyectos" class="sec">
+      <h2 class="sec-title reveal"><span class="mono">03</span> Proyectos recientes</h2>
+      <p class="muted reveal">Los 10 últimos repos con actividad, directos desde GitHub.</p>
+      <Projects client:load initial={repos} user={USER} />
+      <a class="more reveal mono" href={`https://github.com/${USER}?tab=repositories`} target="_blank" rel="noopener noreferrer">ver todos en GitHub ↗</a>
+    </section>
+
+    <section id="contacto" class="sec">
+      <h2 class="sec-title reveal"><span class="mono">04</span> Contacto</h2>
+      <p class="big reveal">¿Hacemos algo <span class="grad">juntos</span>?</p>
+      <ul class="links">
+        {links.map((x) => (
+          <li class="reveal">
+            <a href={x.h} target="_blank" rel="noopener noreferrer">
+              <span class="mono">{x.l}</span><em>{x.v}</em><i>↗</i>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot mono">© {new Date().getFullYear()} Zer0Dev · hecho con Astro + React</footer>
+
+  <script>
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { threshold: 0.15 },
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    const runCount = () => document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+      const to = Number(el.dataset.count), t0 = performance.now() + 600;
+      const step = (t: number) => {
+        const p = Math.min(Math.max((t - t0) / 1400, 0), 1);
+        el.textContent = String(Math.round((1 - (1 - p) ** 3) * to));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    if (document.documentElement.classList.contains("ready")) runCount();
+    else new MutationObserver((_, o) => {
+      if (document.documentElement.classList.contains("ready")) { o.disconnect(); runCount(); }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  </script>
+</Base>

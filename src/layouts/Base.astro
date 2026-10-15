@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import Backdrop from "../components/Backdrop.astro";
+import Loader from "../components/Loader.astro";
+const { title = "Zer0 — Software Developer", bodyClass = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try { if (sessionStorage.getItem("wipe")) { document.documentElement.classList.add("wipe-in"); sessionStorage.removeItem("wipe"); } } catch (e) {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content="Zer0 (Zer0Dev). Desarrollador de software del País Vasco: IA, ciberseguridad, bots de Discord y CLIs." />
+    <meta name="theme-color" content="#03030a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+  </head>
+  <body class={bodyClass}>
+    <Loader />
+    <Backdrop />
+    <div class="wipe" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i style={`--i:${i}`}></i>)}</div>
+    <div class="progress" aria-hidden="true"></div>
+    <slot />
+    <script>
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-go]");
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        try { sessionStorage.setItem("wipe", "1"); } catch {}
+        document.body.classList.add("leaving");
+        setTimeout(() => (location.href = a.href), 950);
+      });
+      addEventListener("pageshow", (e) => { if (e.persisted) document.body.classList.remove("leaving"); });
+
+      const bar = document.querySelector<HTMLElement>(".progress")!;
+      const upd = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      };
+      addEventListener("scroll", upd, { passive: true });
+      upd();
+    </script>
+  </body>
+</html>

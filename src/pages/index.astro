@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import { USER } from "../lib/github";
+---
+
+<Base title="Zer0 — Software Developer" bodyClass="landing">
+  <main class="land">
+    <p class="mono land-kicker l-in" style="--d:0">// zer0dev.exe</p>
+    <h1 class="land-title" id="title" aria-label="Zer0">
+      {["Z", "E", "R", "0"].map((c, i) => <span class="l-in" data-t={c} style={`--d:${i + 1}`}>{c}</span>)}
+    </h1>
+    <p class="land-sub l-in" style="--d:5">
+      Ideas en movimiento. <span class="grad">Guiado por la visión.</span>
+    </p>
+    <p class="land-tags mono l-in" style="--d:6" data-scramble="IA · Ciberseguridad · Big Data">IA · Ciberseguridad · Big Data</p>
+    <div class="l-in" style="--d:7">
+      <a class="btn glow land-cta" id="cta" href="/portfolio" data-go>Entrar al portfolio <i>→</i></a>
+    </div>
+    <div class="marquee l-in" style="--d:8" aria-hidden="true">
+      <div class="marquee-track mono">
+        {[0, 1].map(() => ["Python", "FastAPI", "TypeScript", "React", "Astro", "Docker", "Linux", "Kafka", "Spark", "Wazuh", "PostgreSQL", "Machine Learning"].map((x) => <span>{x}<b>✦</b></span>))}
+      </div>
+    </div>
+    <div class="land-foot mono l-in" style="--d:9">
+      <a href={`https://github.com/${USER}`} target="_blank" rel="noopener noreferrer">github</a>
+      <span>·</span>
+      <a href="https://zer0dev.es" target="_blank" rel="noopener noreferrer">zer0dev.es</a>
+      <span>·</span>
+      <span>País Vasco</span>
+    </div>
+  </main>
+  <script>
+    const GL = "01<>/\\#$%&*+=?";
+    const scramble = (el: HTMLElement, final: string, ms = 1100) => {
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const p = Math.min((t - t0) / ms, 1);
+        el.textContent = [...final].map((c, i) => (c === " " || c === "·" || i < p * final.length ? c : GL[(Math.random() * GL.length) | 0])).join("");
+        if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+      };
+      requestAnimationFrame(step);
+    };
+    const runScramble = () => document.querySelectorAll<HTMLElement>("[data-scramble]").forEach((el, i) =>
+      setTimeout(() => scramble(el, el.dataset.scramble!), 900 + i * 150));
+    if (document.documentElement.classList.contains("ready")) runScramble();
+    else new MutationObserver((_, o) => {
+      if (document.documentElement.classList.contains("ready")) { o.disconnect(); runScramble(); }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    // tilt 3D del título con el ratón
+    const land = document.querySelector<HTMLElement>(".land")!;
+    addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      land.style.setProperty("--ry", `${x * 10}deg`);
+      land.style.setProperty("--rx", `${-y * 8}deg`);
+      land.style.setProperty("--tx", `${x * -14}px`);
+    });
+
+    // botón magnético
+    const cta = document.getElementById("cta")!;
+    cta.addEventListener("pointermove", (e) => {
+      const b = cta.getBoundingClientRect();
+      cta.style.translate = `${(e.clientX - (b.left + b.width / 2)) * 0.25}px ${(e.clientY - (b.top + b.height / 2)) * 0.35}px`;
+    });
+    cta.addEventListener("pointerleave", () => (cta.style.translate = ""));
+  </script>
+</Base>
