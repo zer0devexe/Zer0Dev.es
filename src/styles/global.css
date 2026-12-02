@@ -693,3 +693,8 @@ html, body { overflow-x: clip; max-width: 100%; }
   .section-content { width: 100%; }
   .section { background: rgba(28, 28, 33, .55); }
 }
+@media (min-width: 64rem) and (min-height: 640px) {
+  html, body { height: 100%; overflow: hidden; }
+}
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
