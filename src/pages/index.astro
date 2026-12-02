@@ -1,3 +1,83 @@
 ---
-return Astro.redirect("/portfolio");
+import Base from "../layouts/Base.astro";
+import Projects from "../components/Projects";
+import LegalLinks from "../components/LegalLinks.astro";
+import { getAllRepos, getPinned, getRepos, USER } from "../lib/github";
+
+const pinned = await getPinned();
+const all = await getAllRepos();
+const merged = [...pinned, ...all.filter((r) => !pinned.some((p) => p.name === r.name))];
+const repos = (merged.length ? merged : await getRepos(6)).slice(0, 4);
+const github = `https://github.com/${USER}`;
+
+const stack = [
+  { title: "Backend y datos", tools: ["Python", "FastAPI", "Flask", "Node.js", "Java", "Airflow", "Spark", "Kafka"] },
+  { title: "Frontend", tools: ["TypeScript", "React", "Astro", "Next.js", "Tailwind"] },
+  { title: "Bases de datos", tools: ["PostgreSQL", "MongoDB", "Redis", "SQLite"] },
+  { title: "Infra y seguridad", tools: ["Linux", "Docker", "PM2", "Wazuh"] },
+];
+const links = [
+  { label: "GitHub", href: github },
+  { label: "X", href: "https://twitter.com/zer0_9999" },
+  { label: "Discord", href: "https://discord.com/users/817515739711406140" },
+  { label: "Email", href: "mailto:zeropersonalmail@gmail.com" },
+];
 ---
+
+<Base title="Zer0 — Desarrollador de software">
+  <div class="page">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <header class="top">
+      <a href="/" class="id">
+        <img src="/avatar.png" alt="" width="40" height="40" />
+        <span>Zer0Dev</span>
+      </a>
+      <nav aria-label="Redes y contacto" class="social">
+        {links.map((l) => (
+          <a href={l.href} target={l.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">{l.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="hero">
+        <h1 class="name">Zer0</h1>
+        <section class="about" aria-labelledby="t-about">
+          <h2 id="t-about" class="visually-hidden">Sobre mí</h2>
+          <p class="lead">
+            Construyo inteligencia artificial, herramientas de ciberseguridad, bots y CLIs desde el País Vasco.
+          </p>
+          <p class="sub">
+            Me interesan las arquitecturas que escalan, los pipelines de datos y el software que ahorra tiempo de verdad.
+          </p>
+          <a class="cta" href="mailto:zeropersonalmail@gmail.com">Escríbeme</a>
+        </section>
+      </div>
+
+      <div class="cols">
+
+        <section class="col work" aria-labelledby="t-work">
+          <h2 id="t-work">Proyectos</h2>
+          <Projects client:load initial={repos} user={USER} />
+          <a class="more" href={`https://github.com/${USER}?tab=repositories`} target="_blank" rel="noopener noreferrer">Ver más en GitHub <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="col stack" aria-labelledby="t-stack">
+          <h2 id="t-stack">Con qué trabajo</h2>
+          <dl>
+            {stack.map(({ title, tools }) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>{tools.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot"><LegalLinks /></footer>
+  </div>
+</Base>
