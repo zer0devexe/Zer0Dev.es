@@ -727,3 +727,18 @@ html::-webkit-scrollbar { display: none; }
   .intro > .intro-title { font-size: clamp(4.5rem, 12vh, 9rem); }
 }
 .wordmark > span { margin-left: -.55rem; }
+/* Avatar inline with the name */
+.intro-title { display: inline-flex; align-items: center; gap: .18em; }
+.intro-title .intro-avatar {
+  width: .82em; height: .82em;
+  margin: 0;
+  border-radius: .2em;
+  box-shadow: 0 0 0 .05em rgba(124, 58, 237, .15), 0 .15em .5em -.1em rgba(124, 58, 237, .75);
+}
+@media (min-width: 64rem) {
+  .intro { grid-template-areas: "eye eye" "title title" "lead stats" "links stats"; grid-template-rows: auto auto auto auto; }
+}
+@media (min-width: 64rem) and (min-height: 640px) {
+  .intro-title .intro-avatar { width: .82em; height: .82em; }
+  .intro > .intro-title { font-size: clamp(5rem, 15vh, 11rem); }
+}
