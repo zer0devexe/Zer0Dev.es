@@ -60,7 +60,8 @@ export default function Projects({ initial, user }: { initial: Repo[]; user: str
         return (
           <li className="project" key={repo.name}>
             <div className="project-heading">
-              <h3>{repo.name}</h3>
+              <h3><a href={repo.html_url} target="_blank" rel="noopener noreferrer">{repo.name}</a></h3>
+              {repo.language && <span className="project-lang">{repo.language}</span>}
             </div>
             <p
               className="project-description"

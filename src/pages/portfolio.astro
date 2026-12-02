@@ -2,9 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Projects from "../components/Projects";
 import LegalLinks from "../components/LegalLinks.astro";
-import { getRepos, USER } from "../lib/github";
+import { getPinned, getRepos, USER } from "../lib/github";
 
-const repos = await getRepos(6);
+const pinned = await getPinned();
+const repos = pinned.length ? pinned : await getRepos(6);
 const github = `https://github.com/${USER}`;
 
 const stack = [

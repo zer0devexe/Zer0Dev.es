@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { FALLBACK_PROJECTS } from "../data/projects";
 
 export const USER =
-  (import.meta.env.PUBLIC_GITHUB_USER as string | undefined)?.trim() || "Zer0Dev-exe";
+  (import.meta.env.PUBLIC_GITHUB_USER as string | undefined)?.trim() || "lizasodev";
 
 export interface Repo {
   name: string;
@@ -79,5 +79,41 @@ export function getProfile(): Promise<Profile> {
       return res.ok ? await res.json() : null;
     },
     { public_repos: 27, followers: 11, avatar_url: `https://github.com/${USER}.png` },
+  );
+}
+
+const decode = (t: string) =>
+  t.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+
+// Repos fijados del perfil. La API REST no los expone sin token, así que se
+// leen del HTML público del perfil en tiempo de build.
+export function getPinned(): Promise<Repo[]> {
+  return cached<Repo[]>(
+    cacheKey("pinned"),
+    async () => {
+      const res = await fetch(`https://github.com/${USER}`);
+      if (!res.ok) return null;
+      const html = await res.text();
+      const items = html.split("pinned-item-list-item-content").slice(1);
+      const repos = items.map((b): Repo | null => {
+        const name = b.match(/<span class="repo"[^>]*>([\s\S]*?)<\/span>/)?.[1];
+        const href = b.match(/href="(\/[^"]+)"/)?.[1];
+        if (!name || !href) return null;
+        return {
+          name: decode(name),
+          description: decode(b.match(/pinned-item-desc[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "") || null,
+          html_url: `https://github.com${href}`,
+          homepage: null,
+          language: b.match(/itemprop="programmingLanguage">([^<]+)</)?.[1] ?? null,
+          stargazers_count: Number(b.match(/stargazers"[\s\S]*?<\/svg>\s*([\d.,k]+)/)?.[1]?.replace(/\D/g, "") || 0),
+          forks_count: 0,
+          pushed_at: "",
+          fork: false,
+        };
+      }).filter((r): r is Repo => !!r);
+      return repos.length ? repos : null;
+    },
+    [],
   );
 }

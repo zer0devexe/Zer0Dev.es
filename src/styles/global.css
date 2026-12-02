@@ -187,3 +187,15 @@ img { display: block; }
   .hero { grid-template-columns: auto minmax(0, 26rem); justify-content: space-between; gap: 4rem; }
   .about { padding-bottom: .9em; }
 }
+
+/* name style: solid white (option 1) */
+.name {
+  background: none;
+  color: var(--ink);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  padding-right: .06em;
+  letter-spacing: -.04em;
+}
+.project-lang { grid-column: 2; grid-row: 1; font-size: .85rem; color: var(--muted); }
+.project-heading a:hover { color: var(--accent); }
