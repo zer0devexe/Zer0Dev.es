@@ -11,6 +11,13 @@ const { title = "Zer0 — Software Developer" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content="Zer0 (Zer0Dev). Desarrollador de software del País Vasco: IA, ciberseguridad, bots de Discord y CLIs." />
+    <link rel="canonical" href={new URL(Astro.url.pathname, "https://zer0dev.es")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="Desarrollador de software del País Vasco: IA, ciberseguridad y big data." />
+    <meta property="og:image" content="https://zer0dev.es/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Zer0_9999" />
     <meta name="theme-color" content="#f8f8fb" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

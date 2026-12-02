@@ -11,6 +11,19 @@
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #17171c;
+    --ink: #e6e6ee;
+    --muted: #a3a3b3;
+    --line: #2d2d37;
+    --surface: #212129;
+    --accent: #a99cf0;
+    --accent-hover: #c8bfff;
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
