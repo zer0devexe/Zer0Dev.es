@@ -575,3 +575,46 @@ body { overflow-x: hidden; }
 .site-nav a { color: var(--ink); }
 .intro { clip-path: inset(-100vh -100vw 0 -100vw); }
 .intro::after { top: -30%; }
+
+/* Hero composition: centered giant title, info row at the bottom */
+@media (min-width: 64rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "eye eye"
+      "title title"
+      "lead stats"
+      "links stats";
+    grid-template-rows: auto 1fr auto auto;
+    align-items: center;
+    min-height: calc(100vh - 76px);
+    padding-block: 3rem;
+    row-gap: 1rem;
+  }
+  .intro > .eyebrow { grid-area: eye; justify-self: center; text-align: center; align-self: end; }
+  .intro > .intro-title {
+    grid-area: title;
+    justify-self: center;
+    align-self: center;
+    margin: 0;
+    font-size: clamp(8rem, 22vw, 20rem);
+    line-height: .9;
+    text-align: center;
+  }
+  .intro > .intro-lead { grid-area: lead; align-self: end; }
+  .intro > .intro-links { grid-area: links; align-self: start; }
+  .intro .stats {
+    grid-area: stats;
+    grid-row: auto;
+    grid-column: auto;
+    flex-direction: row;
+    align-self: end;
+  }
+  .intro .stats div {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 9.5rem;
+    text-align: center;
+  }
+}
