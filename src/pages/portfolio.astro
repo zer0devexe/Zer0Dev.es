@@ -2,10 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Projects from "../components/Projects";
 import LegalLinks from "../components/LegalLinks.astro";
-import { getPinned, getRepos, USER } from "../lib/github";
+import { getAllRepos, getPinned, getRepos, USER } from "../lib/github";
 
 const pinned = await getPinned();
-const repos = pinned.length ? pinned : await getRepos(6);
+const all = await getAllRepos();
+const merged = [...pinned, ...all.filter((r) => !pinned.some((p) => p.name === r.name))];
+const repos = (merged.length ? merged : await getRepos(6)).slice(0, 4);
 const github = `https://github.com/${USER}`;
 
 const stack = [
@@ -59,6 +61,7 @@ const links = [
         <section class="col work" aria-labelledby="t-work">
           <h2 id="t-work">Proyectos</h2>
           <Projects client:load initial={repos} user={USER} />
+          <a class="more" href={`https://github.com/${USER}?tab=repositories`} target="_blank" rel="noopener noreferrer">Ver más en GitHub <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="col stack" aria-labelledby="t-stack">

@@ -117,3 +117,35 @@ export function getPinned(): Promise<Repo[]> {
     [],
   );
 }
+
+// Todos los repos públicos (pestaña Repositories), sin API ni token.
+export function getAllRepos(): Promise<Repo[]> {
+  return cached<Repo[]>(
+    cacheKey("allrepos"),
+    async () => {
+      const res = await fetch(`https://github.com/${USER}?tab=repositories`);
+      if (!res.ok) return null;
+      const html = await res.text();
+      const items = html.split('itemprop="name codeRepository"').slice(1);
+      const repos = items.map((b, i, arr): Repo | null => {
+        const prev = i === 0 ? html.split('itemprop="name codeRepository"')[0] : arr[i - 1];
+        const href = prev.match(/href="(\/[^"]+)"\s*$/)?.[1];
+        const name = b.match(/>\s*([^<]+?)\s*<\/a>/)?.[1];
+        if (!name || !href) return null;
+        return {
+          name: decode(name),
+          description: decode(b.match(/itemprop="description">([\s\S]*?)<\/p>/)?.[1] ?? "") || null,
+          html_url: `https://github.com${href}`,
+          homepage: null,
+          language: b.match(/itemprop="programmingLanguage">([^<]+)</)?.[1] ?? null,
+          stargazers_count: 0,
+          forks_count: 0,
+          pushed_at: b.match(/datetime="([^"]+)"/)?.[1] ?? "",
+          fork: /Forked from/.test(b.split("itemprop=\"description\"")[0]),
+        };
+      }).filter((r): r is Repo => !!r && !r.fork && r.name.toLowerCase() !== USER.toLowerCase());
+      return repos.length ? repos : null;
+    },
+    [],
+  );
+}

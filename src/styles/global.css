@@ -199,3 +199,5 @@ img { display: block; }
 }
 .project-lang { grid-column: 2; grid-row: 1; font-size: .85rem; color: var(--muted); }
 .project-heading a:hover { color: var(--accent); }
+.more { display: inline-block; margin-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.more:hover { color: var(--accent); }
