@@ -7,7 +7,7 @@
   --surface: #efeff5;
   --accent: #4b3b93;
   --accent-hover: #342566;
-  --display: "Instrument Serif", Georgia, serif;
+  --display: Geist, system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
@@ -78,7 +78,7 @@ a:focus-visible {
 }
 
 .container {
-  width: min(52rem, 100% - 3rem);
+  width: min(42rem, 100% - 3rem);
   margin-inline: auto;
 }
 
@@ -88,8 +88,9 @@ a:focus-visible {
 
 .display {
   font-family: var(--display);
-  font-weight: 400;
-  line-height: 1;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.04em;
 }
 
 .eyebrow, .wordmark {
@@ -152,12 +153,13 @@ a:focus-visible {
 
 .landing-title {
   margin: .35rem 0 .65rem;
-  font-size: clamp(6.5rem, 16vw, 11rem);
+  font-size: clamp(4rem, 13vw, 7rem);
   letter-spacing: -.035em;
 }
 
 .landing-tagline, .contact-note {
-  font: 400 clamp(1.9rem, 5vw, 2.85rem)/1.1 var(--display);
+  font: 500 clamp(1.4rem, 4vw, 1.9rem)/1.2 var(--display);
+  letter-spacing: -.02em;
 }
 
 .landing-focus {
@@ -225,8 +227,8 @@ a:focus-visible {
 
 .intro-title {
   margin: .35rem 0 .85rem;
-  font-size: clamp(5rem, 12vw, 8rem);
-  letter-spacing: -.035em;
+  font-size: clamp(3.25rem, 9vw, 5rem);
+  letter-spacing: -.05em;
 }
 
 .intro-lead {
@@ -263,22 +265,22 @@ strong {
 
 .stats dd {
   order: -1;
-  font: 400 1.85rem/1.1 var(--display);
+  font: 600 1.6rem/1.1 var(--display);
+  letter-spacing: -.03em;
   font-variant-numeric: lining-nums;
 }
 
 .section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-  align-items: start;
-  gap: 1.1rem clamp(1.5rem, 5vw, 3rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   padding-block: clamp(2.5rem, 7vw, 4.25rem);
   border-top: 1px solid var(--line);
   scroll-margin-top: 1rem;
 }
 
 .section-title {
-  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-size: 1.5rem;
 }
 
 .section-content {
