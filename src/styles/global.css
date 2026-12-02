@@ -78,7 +78,7 @@ a:focus-visible {
 }
 
 .container {
-  width: min(42rem, 100% - 3rem);
+  width: min(84rem, 100% - 4rem);
   margin-inline: auto;
 }
 
@@ -453,4 +453,77 @@ strong {
 @keyframes enter {
   from { transform: translateY(5px); }
   to { transform: translateY(0); }
+}
+
+/* Desktop: use the full width */
+@media (min-width: 64rem) {
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: end;
+    min-height: min(78vh, 46rem);
+  }
+  .intro > * { grid-column: 1; }
+  .intro-title { font-size: clamp(5rem, 10vw, 9rem); }
+  .intro-lead { max-width: 38rem; }
+  .intro .stats {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: end;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .intro .stats div {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .intro .stats dd { font-size: 2.6rem; }
+
+  .section {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .section-title { position: sticky; top: 1.5rem; font-size: 1.75rem; }
+
+  #sobre .section-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  #sobre .profile-code { margin-top: 0; }
+
+  .stack-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .stack-row, .stack-row + .stack-row {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .project-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .contact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .contact-list li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .contact-note { font-size: 2.4rem; }
 }
