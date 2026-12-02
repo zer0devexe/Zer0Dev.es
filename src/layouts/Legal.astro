@@ -60,8 +60,9 @@ const { title, heading = title } = Astro.props;
     margin-bottom: 2rem;
   }
   h1 {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font);
+    letter-spacing: -.02em;
+    font-weight: 700;
     font-size: clamp(2.2rem, 6vw, 3.2rem);
     line-height: 1.1;
     margin: 0 0 0.5rem;
