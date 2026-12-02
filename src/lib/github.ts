@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { FALLBACK_PROJECTS } from "../data/projects";
 
-export const USER = "Zer0Dev-exe";
+export const USER =
+  (import.meta.env.PUBLIC_GITHUB_USER as string | undefined)?.trim() || "Zer0Dev-exe";
 
 export interface Repo {
   name: string;
@@ -48,25 +50,30 @@ async function cached<T>(key: string, fetcher: () => Promise<T | null>, fallback
   return stored ? stored.data : fallback;
 }
 
+const cacheKey = (name: string) =>
+  `${name}-${USER.toLowerCase().replace(/[^a-z0-9_-]/g, "_")}`;
+
 export function getRepos(limit = 10): Promise<Repo[]> {
   return cached<Repo[]>(
-    "repos",
+    cacheKey("repos"),
     async () => {
       const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=30`, { headers });
       if (!res.ok) return null;
       const all: Repo[] = await res.json();
-      return all
+      if (!Array.isArray(all)) return null;
+      const filtered = all
         .filter((r) => !r.fork && r.name.toLowerCase() !== `${USER.toLowerCase()}.github.io` && r.name.toLowerCase() !== USER.toLowerCase())
         .sort((a, b) => +new Date(b.pushed_at) - +new Date(a.pushed_at))
         .slice(0, 10);
+      return filtered.length > 0 ? filtered : null;
     },
-    [],
-  ).then((r) => r.slice(0, limit));
+    FALLBACK_PROJECTS,
+  ).then((r) => (r.length > 0 ? r : FALLBACK_PROJECTS).slice(0, limit));
 }
 
 export function getProfile(): Promise<Profile> {
   return cached<Profile>(
-    "profile",
+    cacheKey("profile"),
     async () => {
       const res = await fetch(`https://api.github.com/users/${USER}`, { headers });
       return res.ok ? await res.json() : null;
