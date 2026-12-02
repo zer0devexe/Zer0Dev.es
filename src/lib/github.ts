@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { FALLBACK_PROJECTS } from "../data/projects";
 
 export const USER =
-  (import.meta.env.PUBLIC_GITHUB_USER as string | undefined)?.trim() || "lizasodev";
+  (import.meta.env.PUBLIC_GITHUB_USER as string | undefined)?.trim() || "zer0devexe";
 
 export interface Repo {
   name: string;
